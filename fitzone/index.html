@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#c4c9ac",
+                    "on-secondary": "#313030",
+                    "tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-surface": "#e5e2e1",
+                    "surface-bright": "#3a3939",
+                    "surface": "#131313",
+                    "on-tertiary": "#303030",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-background": "#e5e2e1",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "on-primary-fixed": "#161e00",
+                    "error": "#ffb4ab",
+                    "outline": "#8e9379",
+                    "secondary": "#c8c6c5",
+                    "surface-variant": "#353534",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#656464",
+                    "on-secondary-container": "#b7b5b4",
+                    "inverse-on-surface": "#313030",
+                    "inverse-surface": "#e5e2e1",
+                    "secondary-container": "#474746",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-tint": "#abd600",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "surface-container-highest": "#353534",
+                    "surface-dim": "#131313",
+                    "tertiary-container": "#e4e2e1",
+                    "secondary-fixed": "#e5e2e1",
+                    "surface-container": "#201f1f",
+                    "primary-fixed": "#c3f400",
+                    "tertiary-fixed": "#e4e2e1",
+                    "inverse-primary": "#506600",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-container": "#556d00",
+                    "primary-fixed-dim": "#abd600",
+                    "surface-container-low": "#1c1b1b",
+                    "background": "#131313",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-secondary-fixed-variant": "#474746",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "primary-container": "#c3f400",
+                    "primary": "#ffffff",
+                    "outline-variant": "#444933",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary": "#283500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "4rem",
+                    "container-max": "1280px",
+                    "base": "4px",
+                    "sm": "1rem",
+                    "xs": "0.5rem",
+                    "gutter": "24px",
+                    "md": "1.5rem",
+                    "lg": "2.5rem"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-xl": ["Lexend"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Lexend"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Lexend"],
+                    "label-bold": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #131313; }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Mobile Menu Styles */
+        #nav-menu-toggle:checked ~ #mobile-menu {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        #nav-menu-toggle:checked ~ header .hamburger span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        #nav-menu-toggle:checked ~ header .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+        #nav-menu-toggle:checked ~ header .hamburger span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<input type="checkbox" id="nav-menu-toggle" class="hidden" />
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-slate-950/98 backdrop-blur-xl translate-x-full opacity-0 transition-all duration-500 flex flex-col items-center justify-center space-y-8 md:hidden">
+    <a href="men.html" class="text-4xl font-bold text-[#ccff00] hover:scale-110 transition-transform">Men</a>
+    <a href="women.html" class="text-4xl font-bold text-white hover:scale-110 transition-transform">Women</a>
+    <a href="accessories.html" class="text-4xl font-bold text-white hover:scale-110 transition-transform">Accessories</a>
+    <label for="nav-menu-toggle" class="mt-8 text-white/50 cursor-pointer flex items-center space-x-2">
+        <span class="material-symbols-outlined">close</span>
+        <span>Close Menu</span>
+    </label>
+</div>
+
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-md shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<nav class="flex justify-between items-center h-20 px-4 md:px-8 max-w-[1280px] mx-auto">
+<a href="index.html" class="text-xl md:text-2xl font-black text-[#ccff00] tracking-tighter font-['Lexend'] block cursor-pointer">FitZone</a>
+<div class="hidden md:flex items-center space-x-10 font-['Lexend'] font-medium tracking-tight">
+<a class="text-[#ccff00] border-b-2 border-[#ccff00] pb-1" href="men.html">Men</a>
+<a class="text-white/70 hover:text-white transition-colors duration-300" href="women.html">Women</a>
+<a class="text-white/70 hover:text-white transition-colors duration-300" href="accessories.html">Accessories</a>
+</div>
+<div class="flex items-center space-x-4 md:space-x-6 text-[#ccff00]">
+<a href="cart.html" class="active:scale-95 transition-transform hover:text-[#ccff00] transition-all duration-300 block cursor-pointer"><span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span></a>
+<a href="login.html" class="active:scale-95 transition-transform hover:text-[#ccff00] transition-all duration-300 block cursor-pointer"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></a>
+<!-- Hamburger -->
+<label for="nav-menu-toggle" class="hamburger flex flex-col justify-center items-center space-y-1.5 w-8 h-8 cursor-pointer md:hidden z-[70]">
+    <span class="block w-6 h-0.5 bg-[#ccff00] transition-all duration-300"></span>
+    <span class="block w-6 h-0.5 bg-[#ccff00] transition-all duration-300"></span>
+    <span class="block w-6 h-0.5 bg-[#ccff00] transition-all duration-300"></span>
+</label>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[600px] md:h-[921px] w-full flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-1000" data-alt="Powerful fitness model in premium technical black sportswear posing in a dark, atmospheric high-end gym with dramatic rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIoXgN9oZ-G50h1ptArNGT-NpMYk2PFv43XuBvdvYjebr93F4NGEt2eZQtSSXNEpi6RNj_vu2Z2Q6F1S14rR73Smv1hODIKbPmtlb-oya-lU-bVrYCUjFvqS1T7xqQznyRm9HKDyhdhs7LCwrjR-IjZel7_F5N051OjbsQiM-DpFKtYoIhopu56B1bFcFfhC53d-Mb_nZRCICrVtKidc8lfY1SwmnjLfuAs2tzaGeIbAY-sLAlI5YbpyXHhMxwApnfS45nrCGCmG3R"/>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-[1280px] mx-auto px-8 w-full">
+<div class="max-w-2xl space-y-8">
+<div class="inline-flex items-center space-x-2 bg-[#ccff00]/10 border border-[#ccff00]/20 px-4 py-1.5 rounded-full">
+<div class="w-2 h-2 rounded-full bg-[#ccff00] animate-pulse"></div>
+<span class="text-[#ccff00] font-label-bold text-label-bold uppercase">New Collection Live</span>
+</div>
+<h1 class="font-display-xl text-3xl md:text-display-xl text-white uppercase italic">Performance <br/><span class="text-[#ccff00]">Redefined</span></h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-lg">
+                        Engineered for elite athletes. Discover our latest technical apparel designed to push your limits beyond the expected.
+                    </p>
+<div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+<button onclick="window.location.href='products.html'" class="bg-[#ccff00] text-on-primary px-6 md:px-lg py-sm font-label-bold text-label-bold uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(204,255,0,0.3)]">
+                            Shop Now
+                        </button>
+<button onclick="window.location.href='products.html'" class="border border-white/20 text-white px-6 md:px-lg py-sm font-label-bold text-label-bold uppercase tracking-widest hover:bg-white/5 active:scale-95 transition-all">
+                            Explore Technical Gear
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="py-xl bg-surface">
+<div class="max-w-[1280px] mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="group relative aspect-[3/4] overflow-hidden cursor-pointer" onclick="window.location.href='men.html'">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Athletic man in technical compression gear performing explosive movement in a modern dark training facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWv_2-IWVBTpvy6TdUweB8mxVE8Bo-LZXmmt-x4nxVmd4ECep6w_Onnqs18TppfmA-of4agytPAhJYc_hnp0QFjrSexqU2P_Xd7JvrydOBB1AV0aPfU1jPqb6iG8ojgSckjaZ76myB0rlnpOOegAvynmu5s4dz07E6ab0ElW_7dvmBgLhSwacvzND9Yxx2lUJW547ayWapMtQlXe053OTxHJmC1urI999o_LUROQb-AEf1ddG0XEdiv_RgbxjMtTDUCO4cXGCFMKBg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">Men</h3>
+<p class="text-secondary font-label-sm text-label-sm uppercase tracking-widest">Shop Elite Training</p>
+</div>
+</div>
+<div class="group relative aspect-[3/4] overflow-hidden cursor-pointer" onclick="window.location.href='women.html'">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Professional female athlete in sleek performance leggings and sports bra exercising in a minimalist luxury gym" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQgOozjoy3q86cynQBAZSaBo8osBdACLNLsWks7B_RKrqmTbLrgyXo2q1I53fyib3QNj2L4Jdpr550ugDKs74LfJKwXkRaJy1oDbFHgxc9bYRsZmcXhnSQsD65DJaN4Kr3DTTyDVV0depAdB-bhOV-BT_X_TzFZ4mr4AqPNRBYRgeDGyXKMNZByMEpvHJtV9EcTa-vpr55yb-xnZLUHmCyOT4TgJnFUc2fqW6yAVvRDPB24ncQDeLylJLnlJjd40GTeC52ArEi0vg7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">Women</h3>
+<p class="text-secondary font-label-sm text-label-sm uppercase tracking-widest">Shop Essential Tech</p>
+</div>
+</div>
+<div class="group relative aspect-[3/4] overflow-hidden cursor-pointer" onclick="window.location.href='accessories.html'">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close-up of premium fitness accessories like a high-end water bottle and matte black weightlifting gloves on obsidian surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7ocPTBk6bQjP2e6xrk8op8rMFUu43SJSXUNMcD0AAohTraMXq1NP5N2kpWXIzJQjM-ImWHpsT0d0eEkPXHlKJy88poX7hfIRED0LEf52NetMJmTSq28Gt7PYAJrnYtsFSz7-7mnyAukqQG25PgcZSkzR7OPm_V9iUrkwMGg9TaZaWs-n71tFWZEWpoVxdkcZMu1_mGduyvZlhfi2u57ooIZw2udsxsatKtwgpe7j1XEvWNhjQzszmfL2dyQYoggeALllu5pJtrGKY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">Accessories</h3>
+<p class="text-secondary font-label-sm text-label-sm uppercase tracking-widest">Shop Performance Gear</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Promotional Banner -->
+<section class="max-w-[1280px] mx-auto px-4 md:px-8 mb-xl">
+<div class="bg-primary-container p-6 md:p-lg flex flex-col md:flex-row justify-between items-center relative overflow-hidden">
+<div class="absolute right-0 top-0 w-1/2 h-full bg-[#ccff00]/20 skew-x-12 translate-x-20"></div>
+<div class="relative z-10 text-on-primary-container mb-6 md:mb-0">
+<h2 class="font-headline-lg text-2xl md:text-headline-lg uppercase italic">First Order Exclusive</h2>
+<p class="font-body-lg text-base md:text-body-lg">Get <span class="font-black text-2xl md:text-4xl">20% OFF</span> your first technical apparel order.</p>
+</div>
+<div class="relative z-10">
+<button class="bg-black text-white px-lg py-sm font-label-bold text-label-bold uppercase tracking-widest hover:bg-slate-900 transition-colors">
+                        Claim Code: FITZONE20
+                    </button>
+</div>
+</div>
+</section>
+<!-- Featured Products -->
+<section class="py-xl bg-surface-container-lowest">
+<div class="max-w-[1280px] mx-auto px-8">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<span class="text-[#ccff00] font-label-bold text-label-bold uppercase tracking-[0.2em]">Curated Gear</span>
+<h2 class="font-headline-lg text-headline-lg text-white mt-2">Top-Tier Performance</h2>
+</div>
+<a class="text-white border-b border-[#ccff00] pb-1 hover:text-[#ccff00] transition-colors font-label-bold text-label-bold uppercase" href="#">View All Gear</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Product 1 -->
+<div class="group cursor-pointer" onclick="window.location.href='product.html'">
+<div class="relative aspect-square bg-surface-container-high mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Studio shot of high-end black carbon-fiber pattern men's running shoes against dark gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhBXw5ruRZKKQl63hlh4bxrWiFvMppyseUkuolsLkwGeUrWt6nvGhJc4uem72wnS4B1afDJcbI6ZeOcDfQj8eYyqmd1LYf-YR-BnHKQ8F--fkUQRUogv7Ff9np_35bhVF1_sh-B7rXwiQETzon3gLVLXRWP1cq5aEsyjWohzs6thHvnzZZNtH9UDLSRSvJ-ilIzNQVmA49LzETa_IFX5BSruV9DjSCePi5l1jO1TivBJHJ5YIPnDMro6-eB-fKW9sJsvbYcYWmUj-V"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white text-black font-label-sm text-[10px] px-3 py-1 uppercase font-bold">Elite</span>
+</div>
+</div>
+<h4 class="font-headline-md text-body-md text-white">Vortex Pro Runner</h4>
+<p class="text-secondary font-body-md">$180.00</p>
+</div>
+<!-- Product 2 -->
+<div class="group cursor-pointer" onclick="window.location.href='product.html'">
+<div class="relative aspect-square bg-surface-container-high mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Technical moisture-wicking women's compression top in charcoal gray with reflective logo details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCudmPWNri0_Nsx8y4vfxS6BeesxYzkE4wdDpGlL8161U-2FgF1ZXwFnr3WnSx_3mavc1R-gYurww3ucRUJcDPGMtWEFyYjTJmbiSiG899eImNvfyDebJedNK52PCU50hjlEJ7xy-VoVH_3PkAwQRm0xODS1Vps0p7XcwpUxlgEpsO5ikD7JHeH4L38iG_eEzM4PBWDyFLBqCS96XRQV2boms4aopvVnMuGZfMr7YxCJTY4QLgpeSSv8Dg5NIVV3yUymyk1RaA__UZ5"/>
+<div class="absolute top-4 left-4">
+<span class="bg-[#ccff00] text-black font-label-sm text-[10px] px-3 py-1 uppercase font-bold">Best Seller</span>
+</div>
+</div>
+<h4 class="font-headline-md text-body-md text-white">Titan Seamless Crop</h4>
+<p class="text-secondary font-body-md">$65.00</p>
+</div>
+<!-- Product 3 -->
+<div class="group cursor-pointer" onclick="window.location.href='product.html'">
+<div class="relative aspect-square bg-surface-container-high mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Premium technical training shorts for men featuring laser-cut ventilation and zippered pockets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcexUGtDQhihxmq6_NHo97whZexsfMTmHVaYOiO_DyYaFmXg31Pai0r2IgX_Qdj1sBZD8EpA82BW3v2O94Y9U81oiE67tmCAAOnUs2j00IYiueFQD5ICHC4PFJP1yKmyO8QEeYMxL9Oual0Rz00NAI0ZTpgI2vJRocdg-fkT_eFjHZTJs1JiZ-r-k-k74rMRZHejHsG_t-64kQQuOrLIbBZ8loDSYLlEAfWFoESqe-s1gihuEYLeinDQmrSYJUwlFRw6Pacy7WCjM4"/>
+</div>
+<h4 class="font-headline-md text-body-md text-white">Apex Training Shorts</h4>
+<p class="text-secondary font-body-md">$55.00</p>
+</div>
+<!-- Product 4 -->
+<div class="group cursor-pointer" onclick="window.location.href='product.html'">
+<div class="relative aspect-square bg-surface-container-high mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Precision-engineered heart rate monitoring chest strap in matte black with neon green accent" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtyFhVSyRaT00uH4_dz-VilgzcWaI5yrdisRxSh7GomI1yCmDyo_eZSklasn5ghj2oOTZsoJdP9AkS5yofOoY-zx5LG1K6WE6lC6u78aUJtLUc8g0-LHWmMFyHo8MTYo1TD5P4w3PKvGSa4TynQysg_HfGgbJulfeTGAjRKCFixpojPANGSux957m_CawYltll3yaQ-KANttQ4zYr9T2KESeIEzJs0xt3j1msm7efULLT-zYDSjmIskgY9pGwCy6oztdOgLlcQ_DpC"/>
+</div>
+<h4 class="font-headline-md text-body-md text-white">Pulse Core Monitor</h4>
+<p class="text-secondary font-body-md">$110.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Smart Recommendation -->
+<section class="py-12 md:py-xl bg-surface">
+<div class="max-w-[1280px] mx-auto px-4 md:px-8">
+<div class="glass-card p-6 md:p-12 relative overflow-hidden border-[#ccff00]/10">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-[#ccff00]/5 rounded-full blur-[100px]"></div>
+<div class="flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/2">
+<div class="flex items-center space-x-3 mb-6">
+<span class="material-symbols-outlined text-[#ccff00]" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+<span class="font-label-bold text-label-bold uppercase text-[#ccff00]">AI Powered Recommendations</span>
+</div>
+<h2 class="font-headline-lg text-2xl md:text-headline-lg text-white mb-6">Recommended For Your Routine</h2>
+<p class="font-body-lg text-body-lg text-secondary mb-8">
+                                Based on your high-intensity profile, we've matched your performance needs with our latest thermoregulating textile technology.
+                            </p>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white/5 border border-white/10">
+<div class="flex items-center space-x-4">
+<div class="w-16 h-16 bg-slate-800">
+<img alt="" class="w-full h-full object-cover" data-alt="Technical fabric detail shot showing moisture wicking texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJMgjvS28DscdxrFDwfp_D6W4XB7UdGbrdbQxxfxapHKn0MclY3QoLitO4VZMdg_vewJq_-r-NxCouXbNwCMDbHaNxgmIJ8vbux7F5Y294bMdx3eRxj_kx6GWf78NGRxb2mYXNk5XrCtdpDg2fU6ARoIseT4kqJGhudhOE4yrYS3bA5z8AniefwCaQYY8GorVyOD0PEkYiamDGUJ6h9IQPHdEc8LecRgWR6XW-yr_ZiRHVq6husuRerLDSXotNR7XBUTRRlULqYQyY"/>
+</div>
+<div>
+<h5 class="text-white font-label-bold">Carbon-Knit Hoodie</h5>
+<p class="text-secondary text-label-sm">Thermoregulation Level 4</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-white hover:text-[#ccff00] cursor-pointer" data-icon="add_circle">add_circle</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<img alt="" class="w-full h-auto shadow-[0_20px_40px_rgba(0,0,0,0.6)]" data-alt="Highly detailed close-up of high-performance technical fabric weave with subtle neon green fibers glowing faintly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRCkBhsn1DjErMryr9Ne0hepp7fMKEN2PPAvbdpLWFHoe8kGvpMiwGfJcs7mSHnReGuS8FnNR126a6e8Wod6VUweKDoieLjdoUMzbPkZnkH3z6B8Zda79BMc4UI3sSCvQQV7w38U6Mqce55VZ5MvEIEu3I5QtDZt-HS8iGlUvump_CPjIFzsmSkg72DZE5qwaoKsw0gwosR-KwrfARQ-oQfpvDFgQlWcvFp67lD400UnNaA2APYeKvBPAGQH2jpUTbd9Fo5qJ8dhGy"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 w-full border-t border-white/5 py-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-[1280px] mx-auto px-8">
+<div class="space-y-6">
+<div class="text-xl font-black text-white font-['Lexend']">FitZone</div>
+<p class="text-slate-500 font-body-md leading-relaxed lowercase">Elevating athlete standards through mathematical precision and textile innovation.</p>
+<div class="flex space-x-4 text-white/50">
+<span class="material-symbols-outlined hover:text-[#ccff00] cursor-pointer" data-icon="facebook">social_leaderboard</span>
+<span class="material-symbols-outlined hover:text-[#ccff00] cursor-pointer" data-icon="instagram">retweet</span>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-['Lexend'] text-sm uppercase tracking-widest">Support</h4>
+<nav class="flex flex-col space-y-2">
+<a class="text-slate-500 font-['Lexend'] text-sm uppercase tracking-widest hover:text-[#ccff00] transition-colors" href="#">Help</a>
+<a class="text-slate-500 font-['Lexend'] text-sm uppercase tracking-widest hover:text-[#ccff00] transition-colors" href="#">Shipping</a>
+<a class="text-slate-500 font-['Lexend'] text-sm uppercase tracking-widest hover:text-[#ccff00] transition-colors" href="#">Returns</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-['Lexend'] text-sm uppercase tracking-widest">Legal</h4>
+<nav class="flex flex-col space-y-2">
+<a class="text-slate-500 font-['Lexend'] text-sm uppercase tracking-widest hover:text-[#ccff00] transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 font-['Lexend'] text-sm uppercase tracking-widest hover:text-[#ccff00] transition-colors" href="#">Terms of Service</a>
+</nav>
+</div>
+<div class="space-y-6">
+<h4 class="text-white font-['Lexend'] text-sm uppercase tracking-widest">Newsletter</h4>
+<div class="relative">
+<input class="w-full bg-[#141414] border-b border-white/20 text-white p-3 font-['Lexend'] text-sm focus:outline-none focus:border-[#ccff00] transition-colors" placeholder="ENTER EMAIL" type="email"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-[#ccff00]">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto px-8 mt-12 pt-8 border-t border-white/5">
+<p class="text-slate-500 font-['Lexend'] text-sm uppercase tracking-widest">© 2024 FitZone. Performance Redefined.</p>
+</div>
+</footer>
+<script src="main.js"></script>
+</body></html>
